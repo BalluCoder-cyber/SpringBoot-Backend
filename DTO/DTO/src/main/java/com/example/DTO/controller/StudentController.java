@@ -1,11 +1,14 @@
 package com.example.DTO.controller;
 
+import com.example.DTO.dto.CreateStudentRequestDTO;
+import com.example.DTO.dto.CreateStudentResponseDTO;
+import com.example.DTO.dto.UpdateStudentRequestDTO;
+import com.example.DTO.dto.UpdateStudentResponseDTO;
 import com.example.DTO.entity.Student;
 import com.example.DTO.service.StudentService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.sql.Struct;
 import java.util.List;
 
 @RestController
@@ -19,15 +22,15 @@ public class StudentController {
     }
     // create student method
     @PostMapping("create")
-    public ResponseEntity<Student> createStudent(@RequestBody Student student){
-        student.setDeleted(false);
-        Student studentResponse = studentService.createStudent(student);
-        return ResponseEntity.ok(studentResponse);
+    public ResponseEntity<CreateStudentResponseDTO> createStudent(@RequestBody CreateStudentRequestDTO studentReqDto){
+
+        CreateStudentResponseDTO studentResponseDto = studentService.createStudent(studentReqDto);
+        return ResponseEntity.ok(studentResponseDto);
     }
 
     @GetMapping("get")
-    public ResponseEntity<Student> getStudent(@RequestParam Long id){
-        Student studentgeted = studentService.getStudent(id);
+    public ResponseEntity<CreateStudentResponseDTO> getStudent(@RequestParam Long id){
+        CreateStudentResponseDTO studentgeted = studentService.getStudent(id);
         if(studentgeted == null){
             return ResponseEntity.notFound().build();
         }
@@ -35,8 +38,8 @@ public class StudentController {
     }
 
     @GetMapping("getAll")
-    public ResponseEntity<List<Student>> allStudent(){
-        List<Student> getAllStudent = studentService.getListStudent();
+    public ResponseEntity<List<CreateStudentResponseDTO>> allStudent(){
+        List<CreateStudentResponseDTO> getAllStudent = studentService.getListStudent();
         if(getAllStudent.isEmpty()){
             return ResponseEntity.notFound().build();
         }
@@ -44,8 +47,8 @@ public class StudentController {
     }
 
     @PutMapping("update")
-    public ResponseEntity<Student> updateStudent(@RequestParam Long id,@RequestBody Student student){
-        Student updatedStudent = studentService.updattingStudent(id,student);
+    public ResponseEntity<UpdateStudentResponseDTO> updateStudent(@RequestParam Long id,@RequestBody UpdateStudentRequestDTO studentReq){
+        UpdateStudentResponseDTO updatedStudent = studentService.updattingStudent(id,studentReq);
         if(updatedStudent == null){
             return ResponseEntity.notFound().build();
         }
